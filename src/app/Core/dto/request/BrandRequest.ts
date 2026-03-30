@@ -1,0 +1,3 @@
+class BrandRequest {
+  description: string;
+}
