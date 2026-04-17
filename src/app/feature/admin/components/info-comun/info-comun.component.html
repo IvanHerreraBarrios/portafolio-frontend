@@ -1,1 +1,124 @@
-<p>info-comun works!</p>
+<!-- Section: Design Block -->
+<section class="text-center text-lg-start">
+
+  <style>
+    .cascading-right {
+      margin-right: -50px;
+    }
+
+    @media (max-width: 991.98px) {
+      .cascading-right {
+        margin-right: 0;
+      }
+    }
+  </style>
+
+  <!-- Jumbotron -->
+  <div class="container py-4">
+    <div class="row g-0 align-items-center">
+
+      <div class="col-lg-6 mb-5 mb-lg-0">
+
+        <div class="card cascading-right"
+             style="background: hsla(0, 0%, 100%, 0.55); backdrop-filter: blur(30px);">
+
+          <div class="card-body p-5 shadow-5 text-center">
+
+            <form role="form" [formGroup]="infoComunForm">
+
+              <!-- FLAVOR -->
+              <div class="form-outline mb-2">
+                <label class="form-label">Flavor</label>
+
+                <input formControlName="flavor"
+                       type="text"
+                       class="form-control"
+                       [ngClass]="{'is-invalid': infoComunForm.get('flavor')?.touched && infoComunForm.get('flavor')?.invalid}"
+                       placeholder="Flavor"/>
+
+                <span class="text-danger">
+                  {{ getErrorsForm('flavor') }}
+                </span>
+              </div>
+
+              <!-- IMAGE -->
+              <div class="form-outline mb-2">
+                <label class="form-label">Image</label>
+
+                <input formControlName="image"
+                       type="text"
+                       class="form-control"
+                       [ngClass]="{'is-invalid': infoComunForm.get('image')?.touched && infoComunForm.get('image')?.invalid}"
+                       placeholder="image"/>
+
+                <span class="text-danger">
+                  {{ getErrorsForm('image') }}
+                </span>
+              </div>
+
+              <!-- NAME -->
+              <div class="form-outline mb-2">
+                <label class="form-label">Name</label>
+
+                <input formControlName="name"
+                       type="text"
+                       class="form-control"
+                       [ngClass]="{'is-invalid': infoComunForm.get('name')?.touched && infoComunForm.get('name')?.invalid}"
+                       placeholder="name"/>
+
+                <span class="text-danger">
+                  {{ getErrorsForm('name') }}
+                </span>
+              </div>
+
+              <!-- BRAND -->
+              <div class="form-outline mb-2">
+                <label class="form-label">Brand</label>
+
+                <select class="form-select"
+                        formControlName="idBrand"
+                        [disabled]="loadingBrands"
+                        [ngClass]="{'is-invalid': infoComunForm.get('idBrand')?.touched && infoComunForm.get('idBrand')?.invalid}">
+
+                  <!-- LOADING -->
+                  <option *ngIf="loadingBrands">
+                    Loading brands...
+                  </option>
+
+                  <!-- DEFAULT -->
+                  <option value="" disabled *ngIf="!loadingBrands">
+                    Seleccione
+                  </option>
+
+                  <!-- DATA -->
+                  <option *ngFor="let brand of brandList"
+                          [value]="brand.id">
+                    {{ brand.description }}
+                  </option>
+
+                </select>
+
+                <span class="text-danger">
+                  {{ getErrorsForm('idBrand') }}
+                </span>
+
+                <!-- SPINNER -->
+                <div *ngIf="loadingBrands" class="mt-2">
+                  <span class="spinner-border spinner-border-sm text-primary"></span>
+                  <small class="ms-2">Loading brands...</small>
+                </div>
+
+              </div>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>

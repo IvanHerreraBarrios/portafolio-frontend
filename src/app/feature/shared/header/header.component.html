@@ -1,0 +1,134 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+
+    <!-- Brand -->
+    <a class="navbar-brand" [routerLink]="['/']">Sweet Bakery</a>
+
+    <!-- Responsive button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNavDropdown">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+      <ul class="navbar-nav">
+
+        <!-- HOME -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" data-bs-toggle="dropdown">
+            Home
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end bg-secondary">
+            <li><a class="dropdown-item text-light" [routerLink]="['/home/portfolio']">Portfolio</a></li>
+            <li><a class="dropdown-item text-light" [routerLink]="['/home/shopping-cart']">Cart</a></li>
+            <li><a class="dropdown-item text-light" [routerLink]="['/home/purchase-history']">History</a></li>
+            <li><a class="dropdown-item text-light" [routerLink]="['/home/edit-customer']">Edit profile</a></li>
+          </ul>
+        </li>
+
+        <!-- ADMIN -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" data-bs-toggle="dropdown">
+            Admin
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end bg-secondary">
+            <li><a class="dropdown-item text-light" [routerLink]="['/admin/cake-list']">Cake list</a></li>
+            <li><a class="dropdown-item text-light" [routerLink]="['/admin/register-cake']">Register cake</a></li>
+            <li><a class="dropdown-item text-light" [routerLink]="['/admin/customers-list']">Customer list</a></li>
+          </ul>
+        </li>
+
+        <!-- AUTH -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" data-bs-toggle="dropdown">
+            Auth
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end bg-secondary">
+            <li><a class="dropdown-item text-light" [routerLink]="['/auth/signIn']">Login</a></li>
+            <li><a class="dropdown-item text-light" [routerLink]="['/auth/signUp']">Register</a></li>
+          </ul>
+        </li>
+
+        <!-- 🛒 CART DROPDOWN -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle position-relative text-light"
+             href="#"
+             role="button"
+             data-bs-toggle="dropdown">
+
+            🛒
+            <span class="badge bg-warning text-dark position-absolute top-0 start-100 translate-middle">
+              {{ numberProducts }}
+            </span>
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end p-3" style="min-width: 320px;">
+
+            <!-- Empty -->
+            <li *ngIf="cartItems.length === 0" class="text-center text-muted">
+              Your cart is empty
+            </li>
+
+            <!-- Items -->
+            <li *ngFor="let item of cartItems"
+                class="d-flex justify-content-between align-items-center mb-2 border-bottom pb-1">
+
+              <div>
+                <small class="fw-bold">{{ item.nameCake }}</small><br>
+                <small>x {{ item.quantity }}</small>
+              </div>
+
+              <span class="text-success">${{ item.total }}</span>
+            </li>
+
+            <li *ngIf="cartItems.length > 0">
+              <hr>
+            </li>
+
+            <!-- Total -->
+            <li *ngIf="cartItems.length > 0" class="text-center fw-bold">
+              Total: ${{ total }}
+            </li>
+
+            <!-- Button -->
+            <li *ngIf="cartItems.length > 0" class="mt-2">
+              <a class="btn btn-primary w-100 btn-sm"
+                 [routerLink]="['/home/shopping-cart']">
+                Go to cart
+              </a>
+            </li>
+
+          </ul>
+        </li>
+
+        <!-- User -->
+        <li class="nav-item d-flex align-items-center ms-3">
+          <span class="navbar-text text-light me-2">
+            Welcome, {{ nameCustomer }}
+          </span>
+
+          <button
+            class="btn btn-outline-warning btn-sm"
+            (click)="logout()"
+            [disabled]="loadingLogout">
+
+            <!-- Normal state -->
+            <span *ngIf="!loadingLogout">
+              Logout
+            </span>
+
+            <!-- Spinner -->
+            <span *ngIf="loadingLogout">
+              <span class="spinner-border spinner-border-sm me-1"></span>
+              Signing out...
+            </span>
+
+          </button>
+
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>

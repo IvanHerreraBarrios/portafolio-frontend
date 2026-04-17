@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { getCookie, setCookie } from 'typescript-cookie';
+import {getCookie, removeCookie, setCookie} from 'typescript-cookie';
 import {CustomerJwtDto} from "../dto/CustomerJwtDto";
 import { jwtDecode } from 'jwt-decode';
 
@@ -19,8 +19,24 @@ export class TokenService {
     setCookie("token", token, { expires: hour, path: "/" });
   }
 
-  public getInfoToken(): CustomerJwtDto {
+  public clearToken(): void {
+    //setCookie("token", "", { expires: new Date(0), path: "/" });
+    removeCookie("token", { path: "/" });
+  }
+
+
+  public getInfoToken(): CustomerJwtDto | null {
     const token = getCookie("token");
-    return jwtDecode<CustomerJwtDto>(token);
+
+    if (!token || typeof token !== 'string' || token.trim() === '') {
+      return null;
+    }
+
+    try {
+      return jwtDecode(token) as CustomerJwtDto;
+    } catch (error) {
+      console.error('Token inválido:', error);
+      return null;
+    }
   }
 }

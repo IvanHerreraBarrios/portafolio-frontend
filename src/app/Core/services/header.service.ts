@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import {BehaviorSubject, Observable} from "rxjs";
+import {OrderDetailRequest} from "../dto/request/OrderDetailRequest";
 
 
 @Injectable({
@@ -13,9 +14,10 @@ export class HeaderService {
 
   constructor() { }
 
-  public setHeaderNumberCakes(value: number) {
+  public setHeaderNumberCakes() {
     let count: number = 0;
-    let orderDetailList:Array<OrderDetailRequest> = JSON.parse(localStorage.getItem('orderDetails'));
+    const data = localStorage.getItem('orderDetails');
+    let orderDetailList: Array<OrderDetailRequest> = data ? JSON.parse(data) : [];
 
     if(!orderDetailList){
       this.headerNumberCakes.next(0);

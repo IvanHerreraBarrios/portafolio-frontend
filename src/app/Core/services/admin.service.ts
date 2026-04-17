@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import {Observable} from "rxjs";
-import {environment} from "../../../environment/environment.development";
 import {HttpClient} from "@angular/common/http";
 import {CakeRequest} from "../dto/request/CakeRequest";
 import {CakeResponse} from "../dto/response/CakeResponse";
-const {apiUrl} = environment;
+import {environment} from "../../../environments/environment";
+
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +19,17 @@ export class AdminService {
 
   public getCakes() : Observable<CakeResponse[]>{
     return this.http.get<CakeResponse[]>(`${environment.apiUrl}/cakes/v1/api`);
+  }
+
+  public deleteCake(id: number): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/cakes/v1/api/${id}`);
+  }
+
+  public updateCake(id: number, request: CakeRequest): Observable<CakeResponse> {
+    return this.http.put<CakeResponse>(
+      `${environment.apiUrl}/cakes/v1/api/${id}`,
+      request
+    );
   }
 
 

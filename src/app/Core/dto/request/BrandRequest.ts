@@ -1,3 +1,3 @@
-class BrandRequest {
+export class BrandRequest {
   description: string;
 }

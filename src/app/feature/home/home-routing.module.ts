@@ -3,19 +3,30 @@ import { RouterModule, Routes } from '@angular/router';
 import {PortfolioComponent} from "./pages/portfolio/portfolio.component";
 import {PurchaseHistoryComponent} from "./pages/purchase-history/purchase-history.component";
 import {ShoppingCartComponent} from "./pages/shopping-cart/shopping-cart.component";
+import {EditCustomerComponent} from "./pages/edit-customer/edit-customer.component";
+import {customerGuard} from "../../Core/guards/customer.guard";
+import {authWithoutGuard} from "../../Core/guards/auth-without.guard";
 
 const routes: Routes = [
   {
     path: 'portfolio',
-    component: PortfolioComponent
+    component: PortfolioComponent,
+    canActivate: [customerGuard]
   },
   {
     path: 'purchase-history',
-    component: PurchaseHistoryComponent
+    component: PurchaseHistoryComponent,
+    canActivate: [customerGuard]
   },
   {
     path: 'shopping-cart',
-    component: ShoppingCartComponent
+    component: ShoppingCartComponent,
+    canActivate: [customerGuard]
+  },
+  {
+    path: 'edit-customer',
+    component: EditCustomerComponent,
+    canActivate: [authWithoutGuard]
   },
   {
     path: '',

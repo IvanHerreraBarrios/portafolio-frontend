@@ -1,0 +1,27 @@
+<header>
+  <app-header></app-header>
+</header>
+<app-customer-form
+  [form]="form"
+  [mode]="'edit'"
+  [changePassword]="changePassword"
+  [getErrorsForm]="getErrorsForm.bind(this)"
+  [submitting]="loadingUpdate"
+  (submitForm)="update()"
+  (togglePassword)="togglePasswordEdit()">
+</app-customer-form>
+
+<button class="btn btn-danger w-100 mt-3"
+        (click)="confirmDelete()"
+        [disabled]="loadingDelete">
+
+  <span *ngIf="!loadingDelete">
+    Delete account
+  </span>
+
+  <span *ngIf="loadingDelete">
+    <span class="spinner-border spinner-border-sm me-1"></span>
+    Deleting...
+  </span>
+
+</button>

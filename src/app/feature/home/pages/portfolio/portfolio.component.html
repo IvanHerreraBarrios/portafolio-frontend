@@ -1,1 +1,113 @@
-<p>portfolio works!</p>
+<header>
+  <app-header></app-header>
+</header>
+
+<h1 class="text-center my-4">Cake Portfolio</h1>
+
+<!-- 🍪 FIRST LOAD SPINNER -->
+<div *ngIf="loadingCakes" class="text-center my-5">
+  <div class="spinner-border text-warning" role="status"></div>
+  <div class="mt-2">Baking cake catalog 🍰...</div>
+</div>
+
+<!-- 🍰 CONTENT WHEN LOADED -->
+<div *ngIf="!loadingCakes">
+
+  <!-- PRODUCTS -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+
+    <div class="col" *ngFor="let cake of listCakes">
+
+      <div class="card h-100 shadow-sm">
+
+        <img
+          [src]="cake.image"
+          class="card-img-top"
+          alt="{{cake.name}}"
+          style="height: 200px; object-fit: cover;"
+        >
+
+        <div class="card-body text-center">
+
+          <h5 class="card-title">{{cake.name}}</h5>
+
+          <p class="card-text mb-1">
+            <strong>Flavor:</strong> {{cake.flavor}}
+          </p>
+
+          <p class="card-text mb-1">
+            <strong>Price:</strong> {{cake.price | currency:'USD'}}
+          </p>
+
+          <p class="card-text mb-1">
+            <strong>Brand:</strong> {{cake.brandDescription}}
+          </p>
+
+          <p class="card-text mb-1">
+            <strong>Stock:</strong> {{cake.stock}}
+          </p>
+
+          <!-- ADD -->
+          <button
+            class="btn btn-info btn-sm me-1"
+            *ngIf="cake.stock > 0"
+            (click)="addCakesShoppingCart(cake)">
+            Add to cart
+          </button>
+
+          <!-- REMOVE -->
+          <button
+            class="btn btn-danger btn-sm"
+            *ngIf="isInCart(cake)"
+            (click)="deleteCakeShoppingCart(cake)">
+            Remove from cart
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 🛒 CART -->
+<div class="mt-4 p-3 border rounded shadow-sm text-center bg-light">
+
+  <h5>🛒 Cart</h5>
+
+  <p *ngIf="listOrderDetails.length === 0" class="text-muted">
+    Your cart is empty
+  </p>
+
+  <ul
+    *ngIf="listOrderDetails.length > 0"
+    class="list-group list-group-flush mb-2">
+
+    <li
+      *ngFor="let item of listOrderDetails"
+      class="list-group-item d-flex justify-content-between align-items-center">
+
+      {{ getCakeName(item.subId) }} x {{item.quantity}}
+
+      <span>{{item.total | currency:'USD'}}</span>
+
+    </li>
+
+  </ul>
+
+  <div *ngIf="listOrderDetails.length > 0" class="fw-bold fs-5">
+    Total: {{totalCart | currency:'USD'}}
+  </div>
+
+  <!-- 🚀 GO TO CART BUTTON -->
+  <button
+    class="btn btn-success mt-3"
+    *ngIf="listOrderDetails.length > 0"
+    (click)="goToCart()">
+    Go to pay 🛒
+  </button>
+
+</div>

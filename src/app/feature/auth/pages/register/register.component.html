@@ -1,1 +1,50 @@
-<p>register works!</p>
+<header>
+  <app-header></app-header>
+</header>
+
+<section class="text-center text-lg-start">
+  <div class="container py-5">
+    <div class="row g-0 align-items-center">
+
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <div class="card shadow-lg rounded-4 bg-light p-4">
+          <div class="card-body text-center">
+
+            <h2 class="fw-bold mb-4" style="color:#D2691E;">
+              Join our Sweet Family!
+            </h2>
+
+            <!-- 🔹 Shared form -->
+            <app-customer-form
+              *ngIf="!registered"
+              [form]="registerForm"
+              [mode]="'register'"
+              [getErrorsForm]="getErrorsForm.bind(this)"
+              [submitting]="loadingRegister"
+              (submitForm)="register()">
+            </app-customer-form>
+
+            <!-- 🔹 Message -->
+            <div *ngIf="registered" class="mt-4">
+              <p class="lead">Registration successful, welcome:</p>
+              <h3 style="color:#D2691E;">{{name}}</h3>
+              <a routerLink="../signIn" class="btn btn-outline-warning">
+                Sign in
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔹 IMAGE -->
+      <div class="col-lg-6">
+        <img
+          src="https://cdn.pixabay.com/photo/2017/05/07/08/56/cake-2291908_1280.jpg"
+          class="w-100 rounded-4 shadow-lg"
+          alt="Delicious cake"
+        />
+      </div>
+    </div>
+  </div>
+</section>

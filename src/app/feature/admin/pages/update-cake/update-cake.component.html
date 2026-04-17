@@ -1,0 +1,71 @@
+<header>
+  <app-header></app-header>
+</header>
+
+<!-- 🔄 INITIAL LOADING SPINNER -->
+<div *ngIf="loadingPage" class="text-center mt-5">
+  <div class="spinner-border text-primary" role="status"></div>
+  <p>Loading cookie data...</p>
+</div>
+
+<!-- FORM ONLY AFTER DATA IS LOADED -->
+<div class="container mt-4" *ngIf="!loadingPage">
+
+  <h2>Update Cookie</h2>
+
+  <form [formGroup]="updateCakeForm" (ngSubmit)="submitUpdate()">
+
+    <div class="accordion accordion-flush">
+
+      <!-- Common information -->
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseCommon">
+            Common information
+          </button>
+        </h2>
+        <div id="collapseCommon" class="accordion-collapse collapse">
+          <div class="accordion-body">
+            <app-info-comun></app-info-comun>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price information -->
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseNumber">
+            Price information
+          </button>
+        </h2>
+        <div id="collapseNumber" class="accordion-collapse collapse">
+          <div class="accordion-body">
+            <app-info-number></app-info-number>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SUBMIT BUTTON WITH SPINNER -->
+    <button
+      type="submit"
+      class="btn btn-primary mt-3"
+      [disabled]="loadingSubmit || updateCakeForm.invalid">
+
+      <span *ngIf="!loadingSubmit">Update</span>
+
+      <span *ngIf="loadingSubmit"
+            class="spinner-border spinner-border-sm"
+            role="status"></span>
+
+      <span *ngIf="loadingSubmit"> Updating...</span>
+
+    </button>
+
+  </form>
+</div>

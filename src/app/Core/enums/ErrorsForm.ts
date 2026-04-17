@@ -1,5 +1,5 @@
 export enum ErrorsForm {
-  REQUIRED = 'El campo es requerido',
-  ONLY_NUMBER = "Solo se aceptan numeros",
-  EMAIL_FORMAT = "Debe tener formato email"
+  REQUIRED = 'This field is required',
+  ONLY_NUMBER = 'Only numbers are allowed',
+  EMAIL_FORMAT = 'Must be a valid email format'
 }

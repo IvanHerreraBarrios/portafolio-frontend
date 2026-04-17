@@ -1,0 +1,191 @@
+<form [formGroup]="form">
+
+  <!-- ========================= -->
+  <!-- NAME -->
+  <!-- ========================= -->
+  <div class="mb-3">
+    <input formControlName="name" class="form-control"
+           [ngClass]="{'is-invalid': form.get('name')?.touched && form.get('name')?.invalid}"
+           placeholder="Name">
+    <span class="text-danger">{{ getErrorsForm('name') }}</span>
+  </div>
+
+  <!-- ========================= -->
+  <!-- EMAIL -->
+  <!-- ========================= -->
+  <div class="mb-3">
+    <input formControlName="email" class="form-control"
+           [ngClass]="{'is-invalid': form.get('email')?.touched && form.get('email')?.invalid}"
+           placeholder="Email">
+    <span class="text-danger">{{ getErrorsForm('email') }}</span>
+  </div>
+
+  <!-- ========================= -->
+  <!-- ADDRESS -->
+  <!-- ========================= -->
+  <div class="mb-3">
+    <input formControlName="address" class="form-control"
+           [ngClass]="{'is-invalid': form.get('address')?.touched && form.get('address')?.invalid}"
+           placeholder="Address">
+    <span class="text-danger">{{ getErrorsForm('address') }}</span>
+  </div>
+
+  <!-- ========================= -->
+  <!-- PHONE -->
+  <!-- ========================= -->
+  <div class="mb-3">
+    <input formControlName="numberCellphone" class="form-control"
+           [ngClass]="{'is-invalid': form.get('numberCellphone')?.touched && form.get('numberCellphone')?.invalid}"
+           placeholder="Phone">
+    <span class="text-danger">{{ getErrorsForm('numberCellphone') }}</span>
+  </div>
+
+  <!-- ========================= -->
+  <!-- EDIT PASSWORD BUTTON -->
+  <!-- ========================= -->
+  <div *ngIf="mode === 'edit'" class="mb-3">
+    <button type="button"
+            class="btn btn-outline-secondary w-100"
+            (click)="onTogglePassword()">
+      {{ changePassword ? 'Cancel password change' : 'Change password' }}
+    </button>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- 🔐 PASSWORD REGISTER -->
+  <!-- ===================================================== -->
+  <div class="mb-3" *ngIf="mode === 'register'">
+
+    <label class="form-label">Password</label>
+
+    <div class="position-relative">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        formControlName="password"
+        class="form-control pe-5"
+        [ngClass]="{
+          'is-invalid': form.get('password')?.touched &&
+                        form.get('password')?.invalid
+        }"
+        placeholder="Password"
+      />
+
+      <button type="button"
+              class="btn position-absolute top-50 end-0 translate-middle-y me-3 p-0 border-0 bg-transparent"
+              (click)="toggleShowPassword()">
+        <i class="bi fs-5"
+           [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+      </button>
+    </div>
+
+    <!-- ❌ REGISTER PASSWORD ERRORS -->
+    <div class="text-danger small mt-2"
+         *ngIf="form.get('password')?.touched && form.get('password')?.errors">
+
+      <div *ngIf="form.get('password')?.errors?.['required']">
+        Password is required
+      </div>
+
+      <div *ngIf="form.get('password')?.errors?.['minlength']">
+        Minimum 8 characters
+      </div>
+
+      <div *ngIf="form.get('password')?.errors?.['uppercase']">
+        Must contain at least one UPPERCASE letter
+      </div>
+
+      <div *ngIf="form.get('password')?.errors?.['lowercase']">
+        Must contain at least one lowercase letter
+      </div>
+
+      <div *ngIf="form.get('password')?.errors?.['number']">
+        Must contain at least one number
+      </div>
+
+      <div *ngIf="form.get('password')?.errors?.['special']">
+        Must contain a symbol (@$!%*?)
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- 🔐 PASSWORD EDIT -->
+  <!-- ===================================================== -->
+  <div class="mb-3" *ngIf="changePassword">
+
+    <label class="form-label">New password</label>
+
+    <div class="position-relative">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        formControlName="password"
+        class="form-control pe-5"
+        [ngClass]="{
+          'is-invalid': form.get('password')?.touched &&
+                        form.get('password')?.invalid
+        }"
+        placeholder="New password"
+      />
+
+      <button type="button"
+              class="btn position-absolute top-50 end-0 translate-middle-y me-3 p-0 border-0 bg-transparent"
+              (click)="toggleShowPassword()">
+        <i class="bi fs-5"
+           [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+      </button>
+    </div>
+
+    <!-- ❌ EDIT PASSWORD ERRORS -->
+    <div class="text-danger small mt-2"
+         *ngIf="form.get('password')?.touched && form.get('password')?.errors">
+
+      <div *ngIf="form.get('password')?.errors?.['required']">
+        Password is required
+      </div>
+
+      <div *ngIf="form.get('password')?.errors?.['minlength']">
+        Minimum 8 characters
+      </div>
+
+      <div *ngIf="form.get('password')?.errors?.['uppercase']">
+        Must contain at least one UPPERCASE letter
+      </div>
+
+      <div *ngIf="form.get('password')?.errors?.['lowercase']">
+        Must contain at least one lowercase letter
+      </div>
+
+      <div *ngIf="form.get('password')?.errors?.['number']">
+        Must contain at least one number
+      </div>
+
+      <div *ngIf="form.get('password')?.errors?.['special']">
+        Must contain a symbol (@$!%*?)
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================= -->
+  <!-- SUBMIT -->
+  <!-- ========================= -->
+  <button type="button"
+          (click)="onSubmit()"
+          class="btn btn-warning w-100"
+          [disabled]="form.invalid || submitting">
+
+    <span *ngIf="!submitting">
+      {{ mode === 'register' ? 'Register' : 'Save changes' }}
+    </span>
+
+    <span *ngIf="submitting">
+      <span class="spinner-border spinner-border-sm me-2"></span>
+      Processing...
+    </span>
+
+  </button>
+
+</form>

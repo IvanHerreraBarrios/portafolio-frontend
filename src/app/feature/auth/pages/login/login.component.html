@@ -1,1 +1,137 @@
-<p>login works!</p>
+<header>
+  <app-header></app-header>
+</header>
+
+<section class="text-center text-lg-start">
+  <div class="container py-5">
+    <div class="row g-0 align-items-center">
+
+      <!-- Form -->
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <div class="card shadow-lg rounded-4 bg-light p-4">
+          <div class="card-body text-center">
+
+            <!-- Title -->
+            <h2 class="fw-bold mb-4 display-6" style="font-family: 'Cursive', sans-serif; color:#D2691E;">
+              Welcome back!
+            </h2>
+
+            <p class="mb-4 text-muted">
+              Sign in and discover our delicious cakes 🍰
+            </p>
+
+            <!-- Form -->
+            <form role="form" [formGroup]="loginForm">
+
+              <!-- Email -->
+              <div class="form-outline mb-3">
+                <input
+                  formControlName="email"
+                  [ngClass]="{'is-invalid': isTouchedField(loginForm, 'email')}"
+                  type="email"
+                  class="form-control"
+                  placeholder="Your awesome email"
+                />
+
+                <label class="form-label">Email</label>
+
+                <span class="text-danger">{{getErrorForm('email')}}</span>
+              </div>
+
+              <!-- Password -->
+              <div class="form-outline mb-3">
+
+                <div class="position-relative">
+
+                  <input
+                    formControlName="password"
+                    [ngClass]="{'is-invalid': isTouchedField(loginForm, 'password')}"
+                    [type]="showPassword ? 'text' : 'password'"
+                    class="form-control pe-5"
+                    placeholder="Your awesome password"
+                  />
+
+                  <!-- 👁️ Button -->
+                  <button
+                    type="button"
+                    class="btn position-absolute top-50 end-0 translate-middle-y me-3 p-0 border-0 bg-transparent"
+                    (click)="toggleShowPassword()"
+                  >
+                    <i class="bi fs-5"
+                       [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'">
+                    </i>
+                  </button>
+
+                </div>
+
+                <label class="form-label">Password</label>
+
+                <span class="text-danger">{{getErrorForm('password')}}</span>
+
+              </div>
+
+              <!-- Button -->
+              <button
+                (click)="signIn()"
+                type="submit"
+                class="btn btn-warning btn-lg btn-block mb-3"
+                [disabled]="loadingLogin || loginForm.invalid"
+                style="font-weight:600;">
+
+                <span *ngIf="!loadingLogin">Sign in</span>
+
+                <span *ngIf="loadingLogin"
+                      class="spinner-border spinner-border-sm"></span>
+
+                <span *ngIf="loadingLogin"> Signing in...</span>
+
+              </button>
+
+              <div class="d-flex justify-content-center mt-3">
+
+                <!-- Google loading -->
+                <div *ngIf="loadingGoogle" class="me-2">
+                  <span class="spinner-border spinner-border-sm text-primary"></span>
+                  <small class="ms-2">Connecting with Google...</small>
+                </div>
+
+                <div #googleButton></div>
+
+              </div>
+
+              <!-- Register -->
+              <p class="small text-muted mb-0">Don't have an account yet?</p>
+
+              <a routerLink="../signUp" class="text-decoration-none fw-bold" style="color:#D2691E;">
+                Sign up here!
+              </a>
+
+              <!-- Forgot password -->
+              <div class="text-end mb-3">
+                <a
+                  routerLink="../forgot-pasword"
+                  class="text-decoration-none small"
+                  style="color:#D2691E;"
+                >
+                  Forgot your password?
+                </a>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <img
+          src="https://cdn.pixabay.com/photo/2017/05/07/08/56/cake-2291908_1280.jpg"
+          class="w-100 rounded-4 shadow-lg"
+          alt="Delicious cake"
+        />
+      </div>
+
+    </div>
+  </div>
+</section>

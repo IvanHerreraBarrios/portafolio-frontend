@@ -1,1 +1,129 @@
-<p>purchase-history works!</p>
+<header>
+  <app-header></app-header>
+</header>
+
+<!-- 🍪 GENERAL LOADING SPINNER -->
+<div *ngIf="loadingOrders" class="text-center my-5">
+  <div class="spinner-border text-primary" role="status"></div>
+  <div class="mt-2">Loading your purchases 🍪...</div>
+</div>
+
+<!-- 📦 MAIN CONTENT -->
+<div *ngIf="!loadingOrders">
+
+  <table class="table">
+    <thead>
+    <tr>
+      <th scope="col">Invoice code</th>
+      <th scope="col">Customer</th>
+      <th scope="col">Date</th>
+      <th scope="col">Total</th>
+      <th scope="col">Status</th>
+      <th scope="col">View cookies / PDF</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr class="table-success" *ngFor="let order of orderResponseList">
+
+      <td>{{ order.id }}</td>
+      <td>{{ email }}</td>
+      <td>{{ order.creationDate }}</td>
+      <td>{{ order.total }}</td>
+      <td>{{ order.status }}</td>
+
+      <td>
+
+        <!-- 👀 View details -->
+        <button
+          class="btn bg-info"
+          data-bs-toggle="modal"
+          data-bs-target="#lista-coches"
+          (click)="showOrderDetail(order.orderDetails)">
+          View
+        </button>
+
+        <!-- 📄 PDF with per-row spinner -->
+        <button
+          class="btn btn-danger ms-2"
+          (click)="downloadOrderPdf(order.id)"
+          [disabled]="loadingPdfIds.has(order.id)">
+
+            <span *ngIf="!loadingPdfIds.has(order.id)">
+              PDF
+            </span>
+
+          <span *ngIf="loadingPdfIds.has(order.id)">
+              <span class="spinner-border spinner-border-sm me-1"></span>
+              Generating...
+            </span>
+
+        </button>
+
+      </td>
+
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- 🧾 ORDER DETAIL MODAL -->
+<div
+  class="modal fade"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  id="lista-coches"
+  tabindex="-1"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">
+          Purchased cookies list
+        </h5>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <table class="table">
+
+          <thead>
+          <tr>
+            <th>Cookie reference</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Flavor</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <tr class="table-success" *ngFor="let orderDetail of orderDetailResponseList">
+            <td>{{ orderDetail.subId }}</td>
+            <td>{{ orderDetail.quantity }}</td>
+            <td>{{ orderDetail.total }}</td>
+            <td>{{ orderDetail.nameCake }}</td>
+          </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Close
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

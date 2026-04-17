@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
-import {environment} from "../../../environment/environment.development";
+import {environment} from "../../../environments/environment";
 import {Observable} from "rxjs";
+import {BrandResponse} from "../dto/response/BrandResponse";
 const {apiUrl} = environment;
 
 @Injectable({
@@ -11,8 +12,8 @@ export class BrandService {
 
   constructor(private http: HttpClient) { }
 
-  public getAllBrands(): Observable<BrandRequest[]> {
-    return this.http.get<BrandRequest[]>(`${apiUrl}/brands/v1/api`);
+  public getAllBrands(): Observable<BrandResponse[]> {
+    return this.http.get<BrandResponse[]>(`${apiUrl}/brands/v1/api`);
   }
 
 }

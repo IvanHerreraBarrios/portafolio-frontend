@@ -1,3 +1,7 @@
 export interface CustomerResponse {
-  name?: string;
+  name: string;
+  email: string;
+  role: string;
+  address: string;
+  numberCellphone: string;
 }

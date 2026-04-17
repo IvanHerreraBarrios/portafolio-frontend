@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {Observable} from "rxjs";
-import {environment} from "../../../environment/environment.development";
+import {environment} from "../../../environments/environment";
 import {HttpClient} from "@angular/common/http";
 import {OrderSaveResponse} from "../dto/response/OrderSaveResponse";
 import {OrderRequest} from "../dto/request/OrderRequest";
@@ -12,6 +12,7 @@ const {apiUrl} = environment;
 })
 export class OrderService {
 
+
   constructor(private http: HttpClient) { }
 
   public registerOrder(orderNew: OrderRequest): Observable<OrderSaveResponse>{
@@ -19,6 +20,14 @@ export class OrderService {
   }
 
   public getAllOrdersByIdCustomer(idCustomer: number): Observable<OrderResponse[]>{
-    return this.http.get<OrderResponse[]>(`${apiUrl}/customers/v1/api/${idCustomer}`);
+    return this.http.get<OrderResponse[]>(`${apiUrl}/orders/v1/api/customer/${idCustomer}/orders`);
   }
+
+  public getOrderReport(orderId: number, email: string): Observable<Blob> {
+    return this.http.get(`${apiUrl}/orders/${orderId}/pdf?email=${email}`, {
+      responseType: 'blob'
+    });
+  }
+
+
 }

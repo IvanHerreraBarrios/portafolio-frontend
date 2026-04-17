@@ -1,0 +1,64 @@
+<header>
+  <app-header></app-header>
+</header>
+
+<div class="container mt-4">
+
+  <h3>Manage Customers</h3>
+
+  <!-- 🔄 LOADING PAGE -->
+  <div *ngIf="loadingPage" class="text-center my-5">
+    <div class="spinner-border text-primary"></div>
+    <p>Loading customers...</p>
+  </div>
+
+  <!-- TABLE -->
+  <table
+    *ngIf="!loadingPage"
+    class="table table-dark table-hover mt-3">
+
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Address</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let c of customers">
+
+      <td>{{ c.id }}</td>
+      <td>{{ c.name }}</td>
+      <td>{{ c.email }}</td>
+      <td>{{ c.address }}</td>
+
+      <td>
+
+        <button
+          class="btn btn-danger btn-sm"
+          (click)="deleteCustomer(c.id)"
+          [disabled]="deletingId === c.id">
+
+          <!-- normal state -->
+          <span *ngIf="deletingId !== c.id">
+            Delete
+          </span>
+
+          <!-- loading state -->
+          <span *ngIf="deletingId === c.id">
+            <span class="spinner-border spinner-border-sm"></span>
+          </span>
+
+        </button>
+
+      </td>
+
+    </tr>
+    </tbody>
+
+  </table>
+
+</div>
